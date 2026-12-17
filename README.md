@@ -4,6 +4,10 @@
 
 ## 玩法
 
+**在线试玩：** https://ongikan.github.io/ai-tank-arena/ ｜ **源码：** https://github.com/ONGIKAN/ai-tank-arena
+
+不带任何构建步骤，把 `game/index.html` 下载下来双击也能玩，效果完全一致。页面右下角有回仓库的入口。
+
 直接用浏览器打开 `game/index.html`。没有服务器、没有外部资源、没有网络请求。
 
 - 14 类坦克（17 台：13 台手写模型 + NEURO-迭代版 + 3 个变体）在缩圈地图里 5 回合混战
