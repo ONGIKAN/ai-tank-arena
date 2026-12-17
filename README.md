@@ -6,9 +6,9 @@
 
 **在线试玩：** https://ongikan.github.io/ai-tank-arena/ ｜ **源码：** https://github.com/ONGIKAN/ai-tank-arena
 
-不带任何构建步骤，把 `game/index.html` 下载下来双击也能玩，效果完全一致。页面右下角有回仓库的入口。
+不带任何构建步骤，把 `index.html` 下载下来双击也能玩，效果完全一致。页面右下角有回仓库的入口。
 
-直接用浏览器打开 `game/index.html`。没有服务器、没有外部资源、没有网络请求。
+直接用浏览器打开 `index.html`。没有服务器、没有外部资源、没有网络请求。
 
 - 14 类坦克（17 台：13 台手写模型 + NEURO-迭代版 + 3 个变体）在缩圈地图里 5 回合混战
 - 每回合一条命、3 滴血，血量见底或被缩圈淘汰即出局
@@ -39,7 +39,7 @@
 
 ```
 training/net.js       40 维观测 + 96-64-8 网络前向/反向/Adam
-training/engine.js    把 game/index.html 里的引擎装进 Node 跑无头对局
+training/engine.js    把 index.html 里的引擎装进 Node 跑无头对局
 training/bc.js        行为克隆（老师示范 → 在线交叉熵）
 training/train2.js    REINFORCE + 优势标准化 + 熵正则
 training/dagger.js    DAgger（学生开车、老师标注）
@@ -50,12 +50,12 @@ training/variants.js  把多个变体作为独立坦克加进名单
 training/ship.sh      一条命令：生成页面 → 发布 → 轮询发布状态
 ```
 
-需要注意：`engine.js` 读取的 `engine_src.js` 是**从页面里抽出来的引擎源码**，仓库不重复存放这一份（它就是 `game/index.html` 里的 `<script>` 内容）。用 `training/extract.js` 可以从页面重新抽出。
+需要注意：`engine.js` 读取的 `engine_src.js` 是**从页面里抽出来的引擎源码**，仓库不重复存放这一份（它就是 `index.html` 里的 `<script>` 内容）。用 `training/extract.js` 可以从页面重新抽出。
 
 典型流程：
 
 ```bash
-node extract.js                       # 从 game/index.html 抽出 engine_src.js
+node extract.js                       # 从 index.html 抽出 engine_src.js
 node eval14.js weights/neuro-iter14.json 30      # 14 台混战评测
 node mkpage.js weights/neuro-iter14.json "第14代" 0.35   # 重新生成页面
 node variants.js out.html out.html "neuro-bc:weights/neuro-bc.json:NEURO-迭代版 BC:#22d3ee"
@@ -64,7 +64,7 @@ node variants.js out.html out.html "neuro-bc:weights/neuro-bc.json:NEURO-迭代�
 ## 目录
 
 ```
-game/index.html      完整游戏（引擎 + 全部 AI + 权重，单文件）
+index.html      完整游戏（引擎 + 全部 AI + 权重，单文件）
 weights/             NEURO 各代权重（JSON，40 维输入层）
 training/            训练、评测、构建脚本
 docs/                训练记录与实验结论
