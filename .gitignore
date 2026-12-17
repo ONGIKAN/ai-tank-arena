@@ -1,0 +1,5 @@
+node_modules/
+*.log
+*.out
+*.err
+engine_src.js
