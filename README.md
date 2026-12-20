@@ -80,4 +80,4 @@ docs/                训练记录与实验结论
 
 ## 许可
 
-本项目采用 **Apache License 2.0**，全文见 `LICENSE`。使用时请保留版权与许可声明。
+本项目采用 **MIT + NO CLAUDE License (MITNC-1.0)**，全文见 `LICENSE`。使用时请保留版权与许可声明。
